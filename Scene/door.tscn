@@ -1,0 +1,81 @@
+[gd_scene load_steps=12 format=3 uid="uid://dur2yojkansdr"]
+
+[ext_resource type="Texture2D" uid="uid://p3jo323vypm5" path="res://Asset/doorClosed.png" id="1_8kni7"]
+[ext_resource type="Script" uid="uid://c4dakap3qjan7" path="res://Script/door.gd" id="1_lmuuw"]
+[ext_resource type="Texture2D" uid="uid://bpp6upsce6ll" path="res://Asset/doorLocked.png" id="2_lmuuw"]
+[ext_resource type="Texture2D" uid="uid://duuitdrxtro6w" path="res://Asset/doorOpen.png" id="3_xwlx2"]
+[ext_resource type="AudioStream" uid="uid://oqf6obfrgngi" path="res://Asset/question_003.ogg" id="5_nccli"]
+[ext_resource type="AudioStream" uid="uid://jg7ul71wxuuj" path="res://Asset/lock-a-door-43194.ogg" id="6_vtnyr"]
+[ext_resource type="AudioStream" uid="uid://cds83si2xaoai" path="res://Asset/MC Door Open.ogg" id="7_vtnyr"]
+
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_vtnyr"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_nccli"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_8kni7")
+}],
+"loop": true,
+"name": &"closed",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_lmuuw")
+}],
+"loop": true,
+"name": &"locked",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("3_xwlx2")
+}],
+"loop": true,
+"name": &"open",
+"speed": 5.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_vtnyr"]
+size = Vector2(5, 16)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_mcr01"]
+size = Vector2(36, 21.5)
+
+[node name="Door" type="Area2D"]
+script = ExtResource("1_lmuuw")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+material = SubResource("CanvasItemMaterial_vtnyr")
+scale = Vector2(0.203125, 0.203125)
+sprite_frames = SubResource("SpriteFrames_nccli")
+animation = &"locked"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0.5, 3)
+shape = SubResource("RectangleShape2D_vtnyr")
+
+[node name="NearDoor" type="Area2D" parent="."]
+collision_layer = 0
+collision_mask = 3
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="NearDoor"]
+position = Vector2(-1, 3)
+shape = SubResource("RectangleShape2D_mcr01")
+
+[node name="SoundUnlock" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("5_nccli")
+volume_db = -30.0
+
+[node name="SoundLock" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("6_vtnyr")
+volume_db = -30.0
+
+[node name="SoundOpen" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("7_vtnyr")
+volume_db = -30.0
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]
+[connection signal="body_exited" from="." to="." method="_on_body_exited"]
+[connection signal="body_entered" from="NearDoor" to="." method="_on_near_door_body_entered"]

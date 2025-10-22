@@ -1,0 +1,19 @@
+[remap]
+
+importer="oggvorbisstr"
+type="AudioStreamOggVorbis"
+uid="uid://w1c00qhiktq8"
+path="res://.godot/imported/Minigame Monkey.ogg-ec6c1e136f1b19887660b377bb67fcba.oggvorbisstr"
+
+[deps]
+
+source_file="res://Asset/Minigame Monkey.ogg"
+dest_files=["res://.godot/imported/Minigame Monkey.ogg-ec6c1e136f1b19887660b377bb67fcba.oggvorbisstr"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

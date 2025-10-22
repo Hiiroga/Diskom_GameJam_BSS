@@ -1,0 +1,126 @@
+[gd_scene load_steps=16 format=3 uid="uid://bk6x5fx5g3sbx"]
+
+[ext_resource type="Script" uid="uid://dk2xlrs4nox2b" path="res://Scene/viewport_2.gd" id="1_2v23t"]
+[ext_resource type="Script" uid="uid://cik845o8usopb" path="res://Script/sub_viewport.gd" id="1_l5abb"]
+[ext_resource type="PackedScene" uid="uid://b2qan30k3sajb" path="res://Levels/Level2.tscn" id="2_l5abb"]
+[ext_resource type="Script" uid="uid://bdnjh4xbcopmw" path="res://Script/cam1.gd" id="3_jlcjr"]
+[ext_resource type="Shader" uid="uid://r1vpofsaudxi" path="res://Shader/Viewport1.gdshader" id="4_0iy10"]
+[ext_resource type="Script" uid="uid://sekpu7bk0irx" path="res://Script/cam2.gd" id="5_w46xy"]
+[ext_resource type="Shader" uid="uid://bar4nya2pqh66" path="res://Shader/Viewport2.gdshader" id="6_vkrdf"]
+[ext_resource type="Shader" uid="uid://8bffaprj6pwc" path="res://Shader/Chromatic.gdshader" id="7_nsxme"]
+[ext_resource type="Shader" uid="uid://c3ydgxmq8u3uy" path="res://Shader/Separator.gdshader" id="8_u1io3"]
+[ext_resource type="AudioStream" uid="uid://b34e5sk100785" path="res://Asset/deep-cave-159876.ogg" id="10_jlcjr"]
+[ext_resource type="PackedScene" uid="uid://btootn3w2g7ly" path="res://Scene/pause.tscn" id="11_0iy10"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_q2tmg"]
+shader = ExtResource("4_0iy10")
+shader_parameter/darkness_radius = 0.222
+shader_parameter/falloff_smoothness = 1.263
+shader_parameter/contrast = 2.167
+shader_parameter/grayscale_amount = 1.0
+shader_parameter/brightness = 0.213
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_glwds"]
+shader = ExtResource("6_vkrdf")
+shader_parameter/light_threshold = 0.7
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_isna5"]
+shader = ExtResource("7_nsxme")
+shader_parameter/aberration_intensity = 1.338
+shader_parameter/aberration_offset = 0.002
+shader_parameter/noise_intensity = 0.022
+shader_parameter/scanline_intensity = 0.0
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_6hp6j"]
+shader = ExtResource("8_u1io3")
+shader_parameter/max_blur_amount = 1.011
+shader_parameter/blur_range = 0.121
+
+[node name="Node2D" type="Node2D"]
+script = ExtResource("1_2v23t")
+
+[node name="HBoxContainer" type="HBoxContainer" parent="."]
+offset_right = 720.0
+offset_bottom = 320.0
+theme_override_constants/separation = 0
+
+[node name="SubViewportContainer" type="SubViewportContainer" parent="HBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="SubViewport" type="SubViewport" parent="HBoxContainer/SubViewportContainer"]
+handle_input_locally = false
+canvas_cull_mask = 4294966273
+size = Vector2i(360, 320)
+render_target_update_mode = 4
+script = ExtResource("1_l5abb")
+
+[node name="Level" parent="HBoxContainer/SubViewportContainer/SubViewport" instance=ExtResource("2_l5abb")]
+
+[node name="Camera2D" type="Camera2D" parent="HBoxContainer/SubViewportContainer/SubViewport"]
+script = ExtResource("3_jlcjr")
+
+[node name="CanvasLayer" type="CanvasLayer" parent="HBoxContainer/SubViewportContainer/SubViewport"]
+
+[node name="Viewport1_Shader" type="ColorRect" parent="HBoxContainer/SubViewportContainer/SubViewport/CanvasLayer"]
+material = SubResource("ShaderMaterial_q2tmg")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="SubViewportContainer2" type="SubViewportContainer" parent="HBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="SubViewport" type="SubViewport" parent="HBoxContainer/SubViewportContainer2"]
+handle_input_locally = false
+canvas_cull_mask = 4294966274
+size = Vector2i(360, 320)
+render_target_update_mode = 4
+script = ExtResource("1_l5abb")
+
+[node name="Level" parent="HBoxContainer/SubViewportContainer2/SubViewport" instance=ExtResource("2_l5abb")]
+light_mask = 2
+visibility_layer = 2
+
+[node name="Camera2D" type="Camera2D" parent="HBoxContainer/SubViewportContainer2/SubViewport"]
+light_mask = 2
+visibility_layer = 2
+script = ExtResource("5_w46xy")
+
+[node name="Viewpor2_Shader" type="ColorRect" parent="HBoxContainer/SubViewportContainer2/SubViewport"]
+visible = false
+material = SubResource("ShaderMaterial_glwds")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="CanvasLayer" type="CanvasLayer" parent="HBoxContainer"]
+
+[node name="Chromatic" type="ColorRect" parent="HBoxContainer/CanvasLayer"]
+visible = false
+material = SubResource("ShaderMaterial_isna5")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="BlurSeparator" type="ColorRect" parent="HBoxContainer/CanvasLayer"]
+material = SubResource("ShaderMaterial_6hp6j")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("10_jlcjr")
+
+[node name="CanvasLayer" type="CanvasLayer" parent="."]
+
+[node name="Pause" parent="CanvasLayer" instance=ExtResource("11_0iy10")]

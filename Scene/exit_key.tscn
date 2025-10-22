@@ -1,0 +1,75 @@
+[gd_scene load_steps=12 format=3 uid="uid://becvr1drv2341"]
+
+[ext_resource type="Script" uid="uid://dfk4ufeeekaki" path="res://Script/masterkey.gd" id="1_71vk0"]
+[ext_resource type="Texture2D" uid="uid://c7e5pijgrt046" path="res://Asset/keyBlue.png" id="2_71vk0"]
+[ext_resource type="Texture2D" uid="uid://ci6mc5ym3bxpm" path="res://Asset/soundwave/wave_0001.png" id="3_56whf"]
+[ext_resource type="Texture2D" uid="uid://b1b1ckjq5xsyo" path="res://Asset/soundwave/wave_0002.png" id="4_gfma0"]
+[ext_resource type="Texture2D" uid="uid://ok2b1mxt6qe3" path="res://Asset/soundwave/wave_0003.png" id="5_oq6ma"]
+[ext_resource type="Texture2D" uid="uid://bd2s1mbn2ytn4" path="res://Asset/soundwave/wave_0004.png" id="6_s14xb"]
+[ext_resource type="Texture2D" uid="uid://c6vreghnbw5wy" path="res://Asset/soundwave/wave_0005.png" id="7_bf8rf"]
+[ext_resource type="AudioStream" uid="uid://btonstgs01rgw" path="res://Asset/confirmation_002.ogg" id="24_2ecsu"]
+
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_dd3lx"]
+blend_mode = 1
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_y2h3y"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("3_56whf")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_gfma0")
+}, {
+"duration": 1.0,
+"texture": ExtResource("5_oq6ma")
+}, {
+"duration": 1.0,
+"texture": ExtResource("6_s14xb")
+}, {
+"duration": 1.0,
+"texture": ExtResource("7_bf8rf")
+}, {
+"duration": 1.0,
+"texture": ExtResource("5_oq6ma")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_gfma0")
+}],
+"loop": true,
+"name": &"wave",
+"speed": 6.0
+}]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_eg3k7"]
+radius = 24.0
+
+[node name="exit_key" type="Area2D"]
+script = ExtResource("1_71vk0")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+light_mask = 3
+visibility_layer = 3
+scale = Vector2(0.28125, 0.28125)
+texture = ExtResource("2_71vk0")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+self_modulate = Color(1, 1, 1, 0.0705882)
+material = SubResource("CanvasItemMaterial_dd3lx")
+position = Vector2(-8, 48)
+scale = Vector2(3, 3)
+sprite_frames = SubResource("SpriteFrames_y2h3y")
+animation = &"wave"
+frame_progress = 0.316707
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+light_mask = 3
+visibility_layer = 3
+shape = SubResource("CircleShape2D_eg3k7")
+
+[node name="SoundKey" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("24_2ecsu")
+volume_db = -30.0
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]
+[connection signal="finished" from="SoundKey" to="." method="_on_sound_key_finished"]

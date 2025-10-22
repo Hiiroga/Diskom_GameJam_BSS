@@ -1,0 +1,37 @@
+[gd_scene load_steps=6 format=3 uid="uid://d06lrhwabk4qb"]
+
+[ext_resource type="Script" uid="uid://dfk4ufeeekaki" path="res://Script/masterkey.gd" id="1_se02u"]
+[ext_resource type="Texture2D" uid="uid://dnrolv6y11mn7" path="res://Asset/keyYellow.png" id="2_yj3m1"]
+[ext_resource type="AudioStream" uid="uid://btonstgs01rgw" path="res://Asset/confirmation_002.ogg" id="3_wr4jw"]
+
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_se02u"]
+light_mode = 2
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_eg3k7"]
+radius = 24.0
+
+[node name="key" type="Area2D"]
+light_mask = 2
+visibility_layer = 2
+collision_layer = 2
+collision_mask = 2
+script = ExtResource("1_se02u")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+light_mask = 3
+visibility_layer = 2
+material = SubResource("CanvasItemMaterial_se02u")
+scale = Vector2(0.28125, 0.28125)
+texture = ExtResource("2_yj3m1")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+light_mask = 3
+visibility_layer = 3
+shape = SubResource("CircleShape2D_eg3k7")
+
+[node name="SoundKey" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("3_wr4jw")
+volume_db = -30.0
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]
+[connection signal="finished" from="SoundKey" to="." method="_on_sound_key_finished"]

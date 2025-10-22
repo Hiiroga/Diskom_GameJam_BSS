@@ -1,0 +1,38 @@
+[gd_scene load_steps=6 format=3 uid="uid://6yf7lfyi1gq4"]
+
+[ext_resource type="Script" uid="uid://by5yogbv1urjg" path="res://Player/Player2.gd" id="1_42ffj"]
+[ext_resource type="Texture2D" uid="uid://cakw58ouxdx4l" path="res://Sprite/block.png" id="2_bm6th"]
+[ext_resource type="Script" uid="uid://bdnjh4xbcopmw" path="res://Script/cam.gd" id="3_bm6th"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_jnrmd"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_bm6th")
+}],
+"loop": true,
+"name": &"default",
+"speed": 5.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_jnrmd"]
+size = Vector2(16, 16)
+
+[node name="Player_2" type="CharacterBody2D"]
+script = ExtResource("1_42ffj")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+scale = Vector2(0.25, 0.25)
+sprite_frames = SubResource("SpriteFrames_jnrmd")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("RectangleShape2D_jnrmd")
+
+[node name="Camera2D" type="Camera2D" parent="."]
+script = ExtResource("3_bm6th")
+target_path = NodePath("..")
+
+[node name="Polygon2D" type="Polygon2D" parent="."]
+color = Color(0.00392157, 0.00392157, 0.00392157, 0)
+
+[node name="RayCast2D" type="RayCast2D" parent="."]
