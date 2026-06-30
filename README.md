@@ -4,6 +4,7 @@
 
 ---
 
+
 ## About
 
 **Beyond the Sound and Sight** is a game built with **Godot 4.5** that explores the theme of complementary perception. One player is **Blind** — they cannot see certain elements of the world. The other is **Deaf** — they cannot hear audio cues that reveal hidden dangers or paths. Together, they must communicate and cooperate to navigate each level.
